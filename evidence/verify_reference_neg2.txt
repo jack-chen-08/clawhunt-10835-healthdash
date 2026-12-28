@@ -1,5 +1,5 @@
 # 10835 参考成品验收原始输出（check_reference.py 真跑 Playwright）
-date -Is: 2026-12-28T21:26:41+08:00
+date -Is: 2026-12-28T21:36:55+08:00
 target: /tmp/neg10835/neg2
 断言总数: 36（VIS 8 / FUN 10 / QNT 18）
 结果: 34/36 passed · verdict=FAIL
@@ -45,3 +45,5 @@ PASS Q15 [QNT] tooltip 数值 = 该日该指标真值（含单位与异常说明
 PASS Q16 [QNT] 摘要 tile 的 data-value 与 state 一致（avg 两位 / goalDays / trend / anomalyDays） | 期望={'avg': 465.07, 'goal': 28, 'trend': 'down', 'anom': 4} 实际={'avg': '465.07', 'goal': '28', 'trend': 'down', 'anom': '4'}
 PASS Q17 [QNT] 无障碍：aria-label 随指标+范围更新（睡眠/30/堆叠），aria-live 区域存在，选中带存在 | 期望=aria-label 含 睡眠时长/30/堆叠；aria-live=polite；selected-band≥1 实际={'a': '睡眠时长 · 近 30 天睡眠分期堆叠条', 'role': 'img', 'live': 'polite', 'rows': 6}
 FAIL Q18 [QNT] 睡眠口径：均值 = mean(deep+light+rem) 而非 mean(在床时长)（两者差 > 10 min） | 期望=438.97 实际={'avg': 465.07, 'inbed_avg': 465.07}
+
+SUMMARY 34/36 passed verdict=FAIL failed=Q8,Q18

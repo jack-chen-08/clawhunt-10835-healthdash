@@ -1,5 +1,5 @@
 # 10835 参考成品验收原始输出（check_reference.py 真跑 Playwright）
-date -Is: 2026-12-28T21:26:34+08:00
+date -Is: 2026-12-28T21:36:48+08:00
 target: /tmp/neg10835/neg1
 断言总数: 36（VIS 8 / FUN 10 / QNT 18）
 结果: 13/36 passed · verdict=FAIL
@@ -45,3 +45,5 @@ FAIL Q15 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
 FAIL Q16 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
 FAIL Q17 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
 FAIL Q18 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+
+SUMMARY 13/36 passed verdict=FAIL failed=V8,F3,F8,F9,F10,Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14,Q15,Q16,Q17,Q18

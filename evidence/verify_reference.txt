@@ -1,5 +1,5 @@
 # 10835 参考成品验收原始输出（check_reference.py 真跑 Playwright）
-date -Is: 2026-12-28T21:27:55+08:00
+date -Is: 2026-12-28T21:36:29+08:00
 target: /home/ubuntuuser/work/b5/won/10835/pkg/03_reference
 断言总数: 36（VIS 8 / FUN 10 / QNT 18）
 结果: 36/36 passed · verdict=PASS
