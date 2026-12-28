@@ -1,0 +1,5 @@
+MANIFEST source-manifest.json  task=10835 files=30 bytes=939823
+missing=0 mismatch=0 extra=1
+  extra: evidence/verify_sources.txt
+scan external_links=0 credentials=0 png=6
+exit=1

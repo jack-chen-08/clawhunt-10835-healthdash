@@ -2,7 +2,7 @@
  "task_id": 10835,
  "title": "B1 Visual Coding 数据看板·健康指标·专家 · 汀岚健康一周体征看板",
  "root": "pkg",
- "generated_at": "2026-12-28T21:28:46+08:00",
+ "generated_at": "2026-12-28T21:32:25+08:00",
  "hash_alg": "sha256",
  "excluded": [
   "source-manifest.json",
@@ -11,8 +11,8 @@
   "evidence/verify_reference",
   "evidence/run_evidence.log"
  ],
- "total_files": 30,
- "total_bytes": 939823,
+ "total_files": 31,
+ "total_bytes": 940002,
  "files": [
   {
    "path": ".gitignore",
@@ -158,6 +158,11 @@
    "path": "evidence/shots/s03_30天_步数_悬停异常日.png",
    "bytes": 133223,
    "sha256": "b0405cfec96b3b27909a67daa6aaa47a2f2b5c91988fea951c8a6580c760b8e0"
+  },
+  {
+   "path": "evidence/verify_sources.txt",
+   "bytes": 179,
+   "sha256": "031af7611a18ef885811a24882df1916466a2ac604f70ebb4689670237fdf5ff"
   },
   {
    "path": "verify_sources.py",
