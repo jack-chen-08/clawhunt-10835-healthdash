@@ -1,0 +1,47 @@
+# 10835 参考成品验收原始输出（check_reference.py 真跑 Playwright）
+date -Is: 2026-12-28T21:26:34+08:00
+target: /tmp/neg10835/neg1
+断言总数: 36（VIS 8 / FUN 10 / QNT 18）
+结果: 13/36 passed · verdict=FAIL
+失败项: V8, F3, F8, F9, F10, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18
+链路异常: TimeoutError: Page.click: Timeout 3500ms exceeded. Call log:   - waiting for locator("[data-testid=\"day\"][data-date=\"2026-11-21\"] [data-testid=\"day-hit\"]") 
+console 错误: 0 · 失败请求: 0 · 外链请求: 0
+截图: evidence/shots/（默认 7 天 / 30 天睡眠堆叠 / 30 天步数悬停异常日）
+
+===== 逐条断言 =====
+PASS V1 [VIS] 5 个指标 tab + 2 个范围按钮，顺序与互斥高亮正确 | 期望=tab=rhr,hrv,sleep,steps,spo2 range=7,30 各 1 个 pressed 实际=tab=['rhr', 'hrv', 'sleep', 'steps', 'spo2'] range=['7', '30'] pressed=1/1
+PASS V2 [VIS] 数值摘要区 4 个 tile 齐全且都带 data-value | 期望=4 个 tile 均有 data-value 实际={'sum-avg': '63.29', 'sum-goal': '6', 'sum-trend': 'up', 'sum-anomaly': '1'}
+PASS V3 [VIS] 画幅 1200×900 无横向/纵向溢出 | 期望=scrollW<=1200 scrollH<=900 appH<=900 实际={'sw': 1200, 'sh': 900, 'ah': 900, 'aw': 1200, 'iw': 1200, 'ih': 900}
+PASS V4 [VIS] 主色数 ≥ 24（信息编码不靠单一色阶） | 期望=>=24 实际=276
+PASS V5 [VIS] 平均亮度 > 200（明亮浅色主题，非暗调） | 期望=>200 实际=248.7
+PASS V6 [VIS] 零 console 错误 / 零失败请求 / 零外链依赖 | 期望=0 error / 0 failed / 0 external 实际={'console': [], 'failed': [], 'external': []}
+PASS V7 [VIS] 图表语义完整：role=img / aria-label 含指标与范围 / ≥3 网格线 / 目标线对齐目标值 / 图例 ≥2 项 | 期望=role=img aria含'静息心率'+'7' grid>=3 goal=65 legend>=2 实际={'role': 'img', 'a': '静息心率 · 近 7 天折线图', 'grid': 4, 'goal': '65', 'legend': 3}
+FAIL V8 [VIS] 睡眠视图 = 30 根柱 × 4 段堆叠（deep/light/rem/awake）+ 4 个分期图例 | 期望=30 柱 × 4 段；stages=['deep', 'light', 'rem', 'awake'] 实际={'n': 7, 'type': 'stacked', 'stages': ['deep', 'light', 'rem', 'awake'], 'legendStages': ['deep', 'light', 'rem', 'awake']}
+PASS F1 [FUN] window.Dashboard.getState() 契约 10 字段齐备且类型正确 | 期望=含 range,metric,metricName,unit,avg,goalDays,totalDays,trend,anomalies,activeDay 实际=['activeDay', 'activeValue', 'anomalies', 'anomalyDays', 'avg', 'chartType', 'goal', 'goalDays', 'goalDir', 'hoverDay', 'metric', 'metricName', 'range', 'totalDays', 'trend', 'trendDelta', 'unit']
+PASS F2 [FUN] 初始态 = 近 7 天 / 静息心率 / 折线图 / 7 个日元素 / 默认选中窗口最后一天 | 期望=7/rhr/line/7 天/2026-12-01 实际={'range': 7, 'metric': 'rhr', 'chartType': 'line', 'activeDay': '2026-12-01'}
+FAIL F3 [FUN] 点「近 30 天」→ range=30 / 30 个日元素 / 高亮互斥切到 30 | 期望=range=30 days=30 pressed=[false,true] 实际={'range': 7, 'days': 7, 'pressed': ['true', 'false']}
+PASS F4 [FUN] 点「近 7 天」切回 7 天且日元素回到 7 个 | 期望=7 / 7 实际=7
+PASS F5 [FUN] 点「睡眠时长」→ metric=sleep / chartType=stacked / 4 段图例出现 | 期望=sleep/stacked/4 实际={'metric': 'sleep', 'chartType': 'stacked'}
+PASS F6 [FUN] 图表类型映射正确：steps=bar / rhr.hrv.spo2=line | 期望={steps:bar,hrv:line,spo2:line,rhr:line} 实际={'steps': 'bar', 'hrv': 'line', 'spo2': 'line', 'rhr': 'line'}
+PASS F7 [FUN] hover 某日 → tooltip 出现且含日期/数值+单位；移出图表后自动隐藏 | 期望=tooltip 显示 2026-11-26 / 9962 步；移出后 hidden=true 实际={'hidden': False, 'date': '2026-11-26', 'txt': '2026-11-26 周四 9962 步 达标', 'hidden_after_leave': True}
+FAIL F8 [FUN] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL F9 [FUN] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL F10 [FUN] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q1 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q2 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q3 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q4 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q5 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q6 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q7 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q8 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q9 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q10 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q11 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q12 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q13 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q14 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q15 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q16 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q17 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+FAIL Q18 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行

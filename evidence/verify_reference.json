@@ -1,0 +1,344 @@
+{
+ "task_id": 10835,
+ "target": "/home/ubuntuuser/work/b5/won/10835/pkg/03_reference",
+ "ran_at": "2026-12-28T21:27:55+08:00",
+ "passed": 36,
+ "total": 36,
+ "verdict": "PASS",
+ "failed": [],
+ "groups": {
+  "VIS": 8,
+  "FUN": 10,
+  "QNT": 18
+ },
+ "checks": [
+  {
+   "id": "V1",
+   "group": "VIS",
+   "title": "5 个指标 tab + 2 个范围按钮，顺序与互斥高亮正确",
+   "ok": true,
+   "expected": "tab=rhr,hrv,sleep,steps,spo2 range=7,30 各 1 个 pressed",
+   "got": "tab=['rhr', 'hrv', 'sleep', 'steps', 'spo2'] range=['7', '30'] pressed=1/1",
+   "note": ""
+  },
+  {
+   "id": "V2",
+   "group": "VIS",
+   "title": "数值摘要区 4 个 tile 齐全且都带 data-value",
+   "ok": true,
+   "expected": "4 个 tile 均有 data-value",
+   "got": "{'sum-avg': '63.29', 'sum-goal': '6', 'sum-trend': 'up', 'sum-anomaly': '1'}",
+   "note": ""
+  },
+  {
+   "id": "V3",
+   "group": "VIS",
+   "title": "画幅 1200×900 无横向/纵向溢出",
+   "ok": true,
+   "expected": "scrollW<=1200 scrollH<=900 appH<=900",
+   "got": "{'sw': 1200, 'sh': 900, 'ah': 900, 'aw': 1200, 'iw': 1200, 'ih': 900}",
+   "note": ""
+  },
+  {
+   "id": "V4",
+   "group": "VIS",
+   "title": "主色数 ≥ 24（信息编码不靠单一色阶）",
+   "ok": true,
+   "expected": ">=24",
+   "got": "276",
+   "note": ""
+  },
+  {
+   "id": "V5",
+   "group": "VIS",
+   "title": "平均亮度 > 200（明亮浅色主题，非暗调）",
+   "ok": true,
+   "expected": ">200",
+   "got": "248.7",
+   "note": ""
+  },
+  {
+   "id": "V6",
+   "group": "VIS",
+   "title": "零 console 错误 / 零失败请求 / 零外链依赖",
+   "ok": true,
+   "expected": "0 error / 0 failed / 0 external",
+   "got": "{'console': [], 'failed': [], 'external': []}",
+   "note": ""
+  },
+  {
+   "id": "V7",
+   "group": "VIS",
+   "title": "图表语义完整：role=img / aria-label 含指标与范围 / ≥3 网格线 / 目标线对齐目标值 / 图例 ≥2 项",
+   "ok": true,
+   "expected": "role=img aria含'静息心率'+'7' grid>=3 goal=65 legend>=2",
+   "got": "{'role': 'img', 'a': '静息心率 · 近 7 天折线图', 'grid': 4, 'goal': '65', 'legend': 3}",
+   "note": ""
+  },
+  {
+   "id": "V8",
+   "group": "VIS",
+   "title": "睡眠视图 = 30 根柱 × 4 段堆叠（deep/light/rem/awake）+ 4 个分期图例",
+   "ok": true,
+   "expected": "30 柱 × 4 段；stages=['deep', 'light', 'rem', 'awake']",
+   "got": "{'n': 30, 'type': 'stacked', 'stages': ['deep', 'light', 'rem', 'awake'], 'legendStages': ['deep', 'light', 'rem', 'awake']}",
+   "note": ""
+  },
+  {
+   "id": "F1",
+   "group": "FUN",
+   "title": "window.Dashboard.getState() 契约 10 字段齐备且类型正确",
+   "ok": true,
+   "expected": "含 range,metric,metricName,unit,avg,goalDays,totalDays,trend,anomalies,activeDay",
+   "got": "['activeDay', 'activeValue', 'anomalies', 'anomalyDays', 'avg', 'chartType', 'goal', 'goalDays', 'goalDir', 'hoverDay', 'metric', 'metricName', 'range', 'totalDays', 'trend', 'trendDelta', 'unit']",
+   "note": ""
+  },
+  {
+   "id": "F2",
+   "group": "FUN",
+   "title": "初始态 = 近 7 天 / 静息心率 / 折线图 / 7 个日元素 / 默认选中窗口最后一天",
+   "ok": true,
+   "expected": "7/rhr/line/7 天/2026-12-01",
+   "got": "{'range': 7, 'metric': 'rhr', 'chartType': 'line', 'activeDay': '2026-12-01'}",
+   "note": ""
+  },
+  {
+   "id": "F3",
+   "group": "FUN",
+   "title": "点「近 30 天」→ range=30 / 30 个日元素 / 高亮互斥切到 30",
+   "ok": true,
+   "expected": "range=30 days=30 pressed=[false,true]",
+   "got": "{'range': 30, 'days': 30, 'pressed': ['false', 'true']}",
+   "note": ""
+  },
+  {
+   "id": "F4",
+   "group": "FUN",
+   "title": "点「近 7 天」切回 7 天且日元素回到 7 个",
+   "ok": true,
+   "expected": "7 / 7",
+   "got": "7",
+   "note": ""
+  },
+  {
+   "id": "F5",
+   "group": "FUN",
+   "title": "点「睡眠时长」→ metric=sleep / chartType=stacked / 4 段图例出现",
+   "ok": true,
+   "expected": "sleep/stacked/4",
+   "got": "{'metric': 'sleep', 'chartType': 'stacked'}",
+   "note": ""
+  },
+  {
+   "id": "F6",
+   "group": "FUN",
+   "title": "图表类型映射正确：steps=bar / rhr.hrv.spo2=line",
+   "ok": true,
+   "expected": "{steps:bar,hrv:line,spo2:line,rhr:line}",
+   "got": "{'steps': 'bar', 'hrv': 'line', 'spo2': 'line', 'rhr': 'line'}",
+   "note": ""
+  },
+  {
+   "id": "F7",
+   "group": "FUN",
+   "title": "hover 某日 → tooltip 出现且含日期/数值+单位；移出图表后自动隐藏",
+   "ok": true,
+   "expected": "tooltip 显示 2026-11-26 / 9962 步；移出后 hidden=true",
+   "got": "{'hidden': False, 'date': '2026-11-26', 'txt': '2026-11-26 周四 9962 步 达标', 'hidden_after_leave': True}",
+   "note": ""
+  },
+  {
+   "id": "F8",
+   "group": "FUN",
+   "title": "点击某日 → 唯一选中态 / 当日 6 项指标（含体重）与数据一致 / aria-live 播报",
+   "ok": true,
+   "expected": "selected=2026-11-21 6 行权重含 weight live 含日期",
+   "got": "{'sel': ['2026-11-21'], 'rows': 6, 'badge': '异常 · 1 项', 'live': '已选择 2026-11-21 周六，步数 7210 步，异常'}",
+   "note": ""
+  },
+  {
+   "id": "F9",
+   "group": "FUN",
+   "title": "异常日清单条目数/日期/规则与窗口内异常日一致，且含规则文字",
+   "ok": true,
+   "expected": "4 条且日期一致、文字含规则标签",
+   "got": "{'n': 4, 'dates': ['2026-11-06', '2026-11-13', '2026-11-21', '2026-11-28'], 'txt0': ['11-06 周五静息心率 ≥70 bpm、HRV ≤34 ms']}",
+   "note": ""
+  },
+  {
+   "id": "F10",
+   "group": "FUN",
+   "title": "键盘 ArrowLeft 把选中日往前移一天（可访问的键盘导航）",
+   "ok": true,
+   "expected": "2026-12-01 → 2026-11-30",
+   "got": "2026-12-01 → 2026-11-30",
+   "note": ""
+  },
+  {
+   "id": "Q1",
+   "group": "QNT",
+   "title": "7 天静息心率均值 = 独立重算值（容差 0.01）且 totalDays=7",
+   "ok": true,
+   "expected": "63.29",
+   "got": "63.29",
+   "note": ""
+  },
+  {
+   "id": "Q2",
+   "group": "QNT",
+   "title": "30 天静息心率均值 = 独立重算值（容差 0.01）",
+   "ok": true,
+   "expected": "62.73",
+   "got": "62.73",
+   "note": ""
+  },
+  {
+   "id": "Q3",
+   "group": "QNT",
+   "title": "静息心率达标天数（≤65）= 独立重算值：7 天 6 / 30 天 28",
+   "ok": true,
+   "expected": "6/28",
+   "got": "6/28",
+   "note": ""
+  },
+  {
+   "id": "Q4",
+   "group": "QNT",
+   "title": "7 天静息心率趋势方向 = 独立重算（前/后 1/3 窗对比，1% 内记持平）",
+   "ok": true,
+   "expected": "up",
+   "got": "up",
+   "note": ""
+  },
+  {
+   "id": "Q5",
+   "group": "QNT",
+   "title": "30 天步数趋势方向 = 独立重算",
+   "ok": true,
+   "expected": "down",
+   "got": "down",
+   "note": ""
+  },
+  {
+   "id": "Q6",
+   "group": "QNT",
+   "title": "30 天异常日集合 = 由规则独立重算；data.json 的 flags 也与规则一致",
+   "ok": true,
+   "expected": "['2026-11-06', '2026-11-13', '2026-11-21', '2026-11-28']",
+   "got": "{'anomalies': ['2026-11-06', '2026-11-13', '2026-11-21', '2026-11-28'], 'flag_mismatch': []}",
+   "note": ""
+  },
+  {
+   "id": "Q7",
+   "group": "QNT",
+   "title": "7 天异常日 = 窗口内子集（不是 30 天的全部）",
+   "ok": true,
+   "expected": "['2026-11-28']",
+   "got": "['2026-11-28']",
+   "note": ""
+  },
+  {
+   "id": "Q8",
+   "group": "QNT",
+   "title": "五个指标 7 天均值逐个 = 独立重算（容差 0.01）",
+   "ok": true,
+   "expected": "5/5 命中",
+   "got": "{'rhr': 63.29, 'hrv': 48.71, 'sleep': 431.71, 'steps': 7886.14, 'spo2': 96.66}",
+   "note": "[]"
+  },
+  {
+   "id": "Q9",
+   "group": "QNT",
+   "title": "五个指标 30 天达标天数逐个 = 独立重算（目标方向 max/min 分别处理）",
+   "ok": true,
+   "expected": "5/5 命中",
+   "got": "{'rhr': '28/30', 'hrv': '25/30', 'sleep': '28/30', 'steps': '17/30', 'spo2': '29/30'}",
+   "note": "[]"
+  },
+  {
+   "id": "Q10",
+   "group": "QNT",
+   "title": "30 天睡眠堆叠：四段分钟数之和 = inBed，且 sleep=deep+light+rem、inBed=sleep+awake",
+   "ok": true,
+   "expected": "30/30 段和一致",
+   "got": "{'seg_bad': [], 'sleep_bad': []}",
+   "note": ""
+  },
+  {
+   "id": "Q11",
+   "group": "QNT",
+   "title": "堆叠段像素高度 ∝ 分钟数（各段 h/min 比值离散 < 1%）且日柱高 = 四段之和",
+   "ok": true,
+   "expected": "比值离散 <1%",
+   "got": "{'ratio_min': 0.8, 'ratio_max': 0.8, 'h_sum_bad': []}",
+   "note": ""
+  },
+  {
+   "id": "Q12",
+   "group": "QNT",
+   "title": "折线：polyline 点数 = 天数，且数值最大者 y 最小 / 最小者 y 最大（y 轴方向正确）",
+   "ok": true,
+   "expected": "30 点；max值→最小y",
+   "got": "{'pts': 30, 'vmax': ('2026-11-06', 84), 'cy_min': 84}",
+   "note": ""
+  },
+  {
+   "id": "Q13",
+   "group": "QNT",
+   "title": "柱状：高度 ∝ 数值（h/value 离散 < 1%），最高值对应最高柱",
+   "ok": true,
+   "expected": "30 根；离散 <1%",
+   "got": "{'n': 30, 'spread': 4e-05}",
+   "note": ""
+  },
+  {
+   "id": "Q14",
+   "group": "QNT",
+   "title": "异常日高亮：data-anomaly=1 的日元素 = 规则命中日（4 天），且各有 ▲ 标记",
+   "ok": true,
+   "expected": "['2026-11-06', '2026-11-13', '2026-11-21', '2026-11-28']",
+   "got": "{'hi': ['2026-11-06', '2026-11-13', '2026-11-21', '2026-11-28'], 'marks': 4}",
+   "note": ""
+  },
+  {
+   "id": "Q15",
+   "group": "QNT",
+   "title": "tooltip 数值 = 该日该指标真值（含单位与异常说明）",
+   "ok": true,
+   "expected": "6748 步 + 异常说明",
+   "got": "{'v': '6748', 'txt': '2026-11-13 周五 6748 步 异常：睡眠 <360 min'}",
+   "note": ""
+  },
+  {
+   "id": "Q16",
+   "group": "QNT",
+   "title": "摘要 tile 的 data-value 与 state 一致（avg 两位 / goalDays / trend / anomalyDays）",
+   "ok": true,
+   "expected": "{'avg': 438.97, 'goal': 28, 'trend': 'down', 'anom': 4}",
+   "got": "{'avg': '438.97', 'goal': '28', 'trend': 'down', 'anom': '4'}",
+   "note": ""
+  },
+  {
+   "id": "Q17",
+   "group": "QNT",
+   "title": "无障碍：aria-label 随指标+范围更新（睡眠/30/堆叠），aria-live 区域存在，选中带存在",
+   "ok": true,
+   "expected": "aria-label 含 睡眠时长/30/堆叠；aria-live=polite；selected-band≥1",
+   "got": "{'a': '睡眠时长 · 近 30 天睡眠分期堆叠条', 'role': 'img', 'live': 'polite', 'rows': 6}",
+   "note": ""
+  },
+  {
+   "id": "Q18",
+   "group": "QNT",
+   "title": "睡眠口径：均值 = mean(deep+light+rem) 而非 mean(在床时长)（两者差 > 10 min）",
+   "ok": true,
+   "expected": "438.97",
+   "got": "{'avg': 438.97, 'inbed_avg': 465.07}",
+   "note": ""
+  }
+ ],
+ "harness_errors": [],
+ "console": [],
+ "failed_requests": [],
+ "external_requests": []
+}

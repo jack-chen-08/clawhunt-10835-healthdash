@@ -1,0 +1,370 @@
+{
+ "task_id": 10835,
+ "target": "/tmp/neg10835/neg1",
+ "ran_at": "2026-12-28T21:26:34+08:00",
+ "passed": 13,
+ "total": 36,
+ "verdict": "FAIL",
+ "failed": [
+  "V8",
+  "F3",
+  "F8",
+  "F9",
+  "F10",
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "Q9",
+  "Q10",
+  "Q11",
+  "Q12",
+  "Q13",
+  "Q14",
+  "Q15",
+  "Q16",
+  "Q17",
+  "Q18"
+ ],
+ "groups": {
+  "VIS": 8,
+  "FUN": 10,
+  "QNT": 18
+ },
+ "checks": [
+  {
+   "id": "V1",
+   "group": "VIS",
+   "title": "5 个指标 tab + 2 个范围按钮，顺序与互斥高亮正确",
+   "ok": true,
+   "expected": "tab=rhr,hrv,sleep,steps,spo2 range=7,30 各 1 个 pressed",
+   "got": "tab=['rhr', 'hrv', 'sleep', 'steps', 'spo2'] range=['7', '30'] pressed=1/1",
+   "note": ""
+  },
+  {
+   "id": "V2",
+   "group": "VIS",
+   "title": "数值摘要区 4 个 tile 齐全且都带 data-value",
+   "ok": true,
+   "expected": "4 个 tile 均有 data-value",
+   "got": "{'sum-avg': '63.29', 'sum-goal': '6', 'sum-trend': 'up', 'sum-anomaly': '1'}",
+   "note": ""
+  },
+  {
+   "id": "V3",
+   "group": "VIS",
+   "title": "画幅 1200×900 无横向/纵向溢出",
+   "ok": true,
+   "expected": "scrollW<=1200 scrollH<=900 appH<=900",
+   "got": "{'sw': 1200, 'sh': 900, 'ah': 900, 'aw': 1200, 'iw': 1200, 'ih': 900}",
+   "note": ""
+  },
+  {
+   "id": "V4",
+   "group": "VIS",
+   "title": "主色数 ≥ 24（信息编码不靠单一色阶）",
+   "ok": true,
+   "expected": ">=24",
+   "got": "276",
+   "note": ""
+  },
+  {
+   "id": "V5",
+   "group": "VIS",
+   "title": "平均亮度 > 200（明亮浅色主题，非暗调）",
+   "ok": true,
+   "expected": ">200",
+   "got": "248.7",
+   "note": ""
+  },
+  {
+   "id": "V6",
+   "group": "VIS",
+   "title": "零 console 错误 / 零失败请求 / 零外链依赖",
+   "ok": true,
+   "expected": "0 error / 0 failed / 0 external",
+   "got": "{'console': [], 'failed': [], 'external': []}",
+   "note": ""
+  },
+  {
+   "id": "V7",
+   "group": "VIS",
+   "title": "图表语义完整：role=img / aria-label 含指标与范围 / ≥3 网格线 / 目标线对齐目标值 / 图例 ≥2 项",
+   "ok": true,
+   "expected": "role=img aria含'静息心率'+'7' grid>=3 goal=65 legend>=2",
+   "got": "{'role': 'img', 'a': '静息心率 · 近 7 天折线图', 'grid': 4, 'goal': '65', 'legend': 3}",
+   "note": ""
+  },
+  {
+   "id": "V8",
+   "group": "VIS",
+   "title": "睡眠视图 = 30 根柱 × 4 段堆叠（deep/light/rem/awake）+ 4 个分期图例",
+   "ok": false,
+   "expected": "30 柱 × 4 段；stages=['deep', 'light', 'rem', 'awake']",
+   "got": "{'n': 7, 'type': 'stacked', 'stages': ['deep', 'light', 'rem', 'awake'], 'legendStages': ['deep', 'light', 'rem', 'awake']}",
+   "note": ""
+  },
+  {
+   "id": "F1",
+   "group": "FUN",
+   "title": "window.Dashboard.getState() 契约 10 字段齐备且类型正确",
+   "ok": true,
+   "expected": "含 range,metric,metricName,unit,avg,goalDays,totalDays,trend,anomalies,activeDay",
+   "got": "['activeDay', 'activeValue', 'anomalies', 'anomalyDays', 'avg', 'chartType', 'goal', 'goalDays', 'goalDir', 'hoverDay', 'metric', 'metricName', 'range', 'totalDays', 'trend', 'trendDelta', 'unit']",
+   "note": ""
+  },
+  {
+   "id": "F2",
+   "group": "FUN",
+   "title": "初始态 = 近 7 天 / 静息心率 / 折线图 / 7 个日元素 / 默认选中窗口最后一天",
+   "ok": true,
+   "expected": "7/rhr/line/7 天/2026-12-01",
+   "got": "{'range': 7, 'metric': 'rhr', 'chartType': 'line', 'activeDay': '2026-12-01'}",
+   "note": ""
+  },
+  {
+   "id": "F3",
+   "group": "FUN",
+   "title": "点「近 30 天」→ range=30 / 30 个日元素 / 高亮互斥切到 30",
+   "ok": false,
+   "expected": "range=30 days=30 pressed=[false,true]",
+   "got": "{'range': 7, 'days': 7, 'pressed': ['true', 'false']}",
+   "note": ""
+  },
+  {
+   "id": "F4",
+   "group": "FUN",
+   "title": "点「近 7 天」切回 7 天且日元素回到 7 个",
+   "ok": true,
+   "expected": "7 / 7",
+   "got": "7",
+   "note": ""
+  },
+  {
+   "id": "F5",
+   "group": "FUN",
+   "title": "点「睡眠时长」→ metric=sleep / chartType=stacked / 4 段图例出现",
+   "ok": true,
+   "expected": "sleep/stacked/4",
+   "got": "{'metric': 'sleep', 'chartType': 'stacked'}",
+   "note": ""
+  },
+  {
+   "id": "F6",
+   "group": "FUN",
+   "title": "图表类型映射正确：steps=bar / rhr.hrv.spo2=line",
+   "ok": true,
+   "expected": "{steps:bar,hrv:line,spo2:line,rhr:line}",
+   "got": "{'steps': 'bar', 'hrv': 'line', 'spo2': 'line', 'rhr': 'line'}",
+   "note": ""
+  },
+  {
+   "id": "F7",
+   "group": "FUN",
+   "title": "hover 某日 → tooltip 出现且含日期/数值+单位；移出图表后自动隐藏",
+   "ok": true,
+   "expected": "tooltip 显示 2026-11-26 / 9962 步；移出后 hidden=true",
+   "got": "{'hidden': False, 'date': '2026-11-26', 'txt': '2026-11-26 周四 9962 步 达标', 'hidden_after_leave': True}",
+   "note": ""
+  },
+  {
+   "id": "F8",
+   "group": "FUN",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "F9",
+   "group": "FUN",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "F10",
+   "group": "FUN",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q1",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q2",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q3",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q4",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q5",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q6",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q7",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q8",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q9",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q10",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q11",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q12",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q13",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q14",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q15",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q16",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q17",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  },
+  {
+   "id": "Q18",
+   "group": "QNT",
+   "title": "（未执行：前置步骤失效）",
+   "ok": false,
+   "expected": "-",
+   "got": "未执行",
+   "note": "harness 未跑到"
+  }
+ ],
+ "harness_errors": [
+  "TimeoutError: Page.click: Timeout 3500ms exceeded. Call log:   - waiting for locator(\"[data-testid=\\\"day\\\"][data-date=\\\"2026-11-21\\\"] [data-testid=\\\"day-hit\\\"]\") "
+ ],
+ "console": [],
+ "failed_requests": [],
+ "external_requests": []
+}

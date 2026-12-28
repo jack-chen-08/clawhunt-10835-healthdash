@@ -1,0 +1,59 @@
+{
+  "task_id": 10835,
+  "palette": {
+    "paper": "#fbfaf6",
+    "card": "#ffffff",
+    "ink": "#1f2b33",
+    "inkSoft": "#5a6b76",
+    "grid": "#e4e8eb",
+    "axis": "#c3cdd4",
+    "teal": "#1d8a86",
+    "coral": "#e05a43",
+    "amber": "#e2a12e",
+    "indigo": "#4c5fb3",
+    "mint": "#d8efe9",
+    "sand": "#f6efe1",
+    "rose": "#fbe6e0",
+    "muted": "#8b98a1",
+    "white": "#ffffff"
+  },
+  "keys": [
+    "paper",
+    "card",
+    "ink",
+    "inkSoft",
+    "grid",
+    "axis",
+    "teal",
+    "coral",
+    "amber",
+    "indigo",
+    "mint",
+    "sand",
+    "rose",
+    "muted",
+    "white"
+  ],
+  "sleepStages": [
+    {
+      "key": "deep",
+      "name": "深睡",
+      "color": "#2f5f8f"
+    },
+    {
+      "key": "light",
+      "name": "浅睡",
+      "color": "#7fb2d9"
+    },
+    {
+      "key": "rem",
+      "name": "快速眼动",
+      "color": "#e79ab6"
+    },
+    {
+      "key": "awake",
+      "name": "清醒",
+      "color": "#e9c46a"
+    }
+  ]
+}

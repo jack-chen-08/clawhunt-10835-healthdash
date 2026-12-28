@@ -1,0 +1,168 @@
+{
+ "task_id": 10835,
+ "title": "B1 Visual Coding 数据看板·健康指标·专家 · 汀岚健康一周体征看板",
+ "root": "pkg",
+ "generated_at": "2026-12-28T21:28:46+08:00",
+ "hash_alg": "sha256",
+ "excluded": [
+  "source-manifest.json",
+  ".git/",
+  "__pycache__/",
+  "evidence/verify_reference",
+  "evidence/run_evidence.log"
+ ],
+ "total_files": 30,
+ "total_bytes": 939823,
+ "files": [
+  {
+   "path": ".gitignore",
+   "bytes": 29,
+   "sha256": "60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672"
+  },
+  {
+   "path": "01_requirement/原始需求.md",
+   "bytes": 6733,
+   "sha256": "8ed6b375cecfa95bdd91fb3d43edfd0f6d358353e72a28a4f29e69aaed136879"
+  },
+  {
+   "path": "02_inputs/REPRO.md",
+   "bytes": 2907,
+   "sha256": "bebe71a755852f78c627e459ed3b3713ea5f24eb4610ae297da5079de0d6d640"
+  },
+  {
+   "path": "02_inputs/data.csv",
+   "bytes": 2010,
+   "sha256": "6bb93a69309379487e21c854872823cef2a3a866f4a136ba91575a46b2548db9"
+  },
+  {
+   "path": "02_inputs/data.json",
+   "bytes": 8539,
+   "sha256": "2c0b9cfa2482f885a7fc06b9d20692d8f3448985fd17945d9697bd5d31c835b3"
+  },
+  {
+   "path": "02_inputs/palette.json",
+   "bytes": 962,
+   "sha256": "9af0b52dcf3d5b892179934c194b8ddae7a8802003ecd5bd57a44ac0e50ba545"
+  },
+  {
+   "path": "02_inputs/scene.json",
+   "bytes": 4674,
+   "sha256": "6f64f5c6a3122a95c53dd9c865c1411883399929875ba14e44f7d8411a99619d"
+  },
+  {
+   "path": "02_inputs/tools/gen_inputs.py",
+   "bytes": 11506,
+   "sha256": "816bd2a7df4e755995049ddcf1062f82454d26fe090c44e58574ed8f1615f3e2"
+  },
+  {
+   "path": "02_inputs/参考图/d01_设计稿_7天_静息心率.png",
+   "bytes": 116632,
+   "sha256": "dfbc5934e8fa869a0e3ca861996527dc9c8195932a549e2f2aeb3df2e89b7094"
+  },
+  {
+   "path": "02_inputs/参考图/d02_交互态_30天_睡眠分期_选中异常日.png",
+   "bytes": 143077,
+   "sha256": "77b962848e5601d6488c94de884c82a0e44717cc1dde7492c796fc3eaf35b665"
+  },
+  {
+   "path": "02_inputs/参考图/d03_交互态_30天_步数_异常日高亮.png",
+   "bytes": 133970,
+   "sha256": "55abe0042afecc3fbd1791df486e7da69c4b637bfa766110e7bab6a0ede364be"
+  },
+  {
+   "path": "02_inputs/设计稿_看板规格.md",
+   "bytes": 5237,
+   "sha256": "f47d45c093b3c76b784e32edd06001a6f0e595686e51fb0c3bc53a582834e34a"
+  },
+  {
+   "path": "03_reference/BUILD.md",
+   "bytes": 3759,
+   "sha256": "229edec9da6443564385ee2388c887d558b68cd316e0ff41315404cabd8ea1c6"
+  },
+  {
+   "path": "03_reference/index.html",
+   "bytes": 5585,
+   "sha256": "e5027cd9d80259e091ec0c5d7d7612a3f0a6c957586f36ae99cd75b063341838"
+  },
+  {
+   "path": "03_reference/src/app.js",
+   "bytes": 23950,
+   "sha256": "61fa743f7b6642ec4c135b7625e86309d64522f705cc1b091a0dd10a755bb3b4"
+  },
+  {
+   "path": "03_reference/src/data.js",
+   "bytes": 13840,
+   "sha256": "f0b2257b717dc7ea14abbe587a753d76c3b9bf9dd4711172a4cfca62c78ad14c"
+  },
+  {
+   "path": "03_reference/src/styles.css",
+   "bytes": 9508,
+   "sha256": "9412b54f7adbcbaf8ac6e859608dfc414aee7796f9352eb9160fb23e75bf1417"
+  },
+  {
+   "path": "04_rubric/check_reference.py",
+   "bytes": 32982,
+   "sha256": "ae2e207eb02577010d2a5c07f0c3c8ec3861b777b4ca4783950edae173ba0848"
+  },
+  {
+   "path": "04_rubric/rubric.md",
+   "bytes": 9101,
+   "sha256": "f113bccc6ba85be8172638762b77306ddaf80a16b7e5de9dc0c831094ed31d57"
+  },
+  {
+   "path": "05_license/LICENSE",
+   "bytes": 1141,
+   "sha256": "44935328b1c06ff9ff1f0091a32147c866c415f2b440c97dc8498f3be6359b57"
+  },
+  {
+   "path": "05_license/来源说明.md",
+   "bytes": 3041,
+   "sha256": "b2e9a8b445064add640f2d7f003f8490a0cb1ece6dc7b84d1b5e61691593fd82"
+  },
+  {
+   "path": "README.md",
+   "bytes": 4466,
+   "sha256": "db7bd0aef1b7b886012ff9bd3c98b0d112680a08521980fe9ee2c6aa1ccaaa89"
+  },
+  {
+   "path": "RUN_LOG.md",
+   "bytes": 5269,
+   "sha256": "32e1a658201c184ba1b66530f8d5f49f371a349655524046921ede78568c1c86"
+  },
+  {
+   "path": "evidence/negatives/make_negatives.py",
+   "bytes": 2827,
+   "sha256": "7135fe0eef34498aa936fe2058fff3c505199e32bcd1c87daac00017441abc1b"
+  },
+  {
+   "path": "evidence/negatives/negative_results.json",
+   "bytes": 432,
+   "sha256": "7242aec96669a118172f9c9f8a158227d0c7cddd7c9504b088fb0a5be34e49bc"
+  },
+  {
+   "path": "evidence/run_evidence.sh",
+   "bytes": 1376,
+   "sha256": "43c3b8ca8bd2eed7ed17e7e2284924a6c09b2653dbd0f0f06e96bca8057e5716"
+  },
+  {
+   "path": "evidence/shots/s01_7天_静息心率.png",
+   "bytes": 116492,
+   "sha256": "37a818c024bbc9c5b1124f8cd521deeebf607b6dfe2323e9a0b4774c1106e812"
+  },
+  {
+   "path": "evidence/shots/s02_30天_睡眠堆叠.png",
+   "bytes": 131458,
+   "sha256": "1e3ba91ebc788bd1945824182087219ae9cee7c76ef9a2156d01a4266fac2fbc"
+  },
+  {
+   "path": "evidence/shots/s03_30天_步数_悬停异常日.png",
+   "bytes": 133223,
+   "sha256": "b0405cfec96b3b27909a67daa6aaa47a2f2b5c91988fea951c8a6580c760b8e0"
+  },
+  {
+   "path": "verify_sources.py",
+   "bytes": 5097,
+   "sha256": "85f4a9d1a72e3d30fec0ce340c91a03fa31e0f4e915f4b1f2c9e613271c7eaca"
+  }
+ ]
+}

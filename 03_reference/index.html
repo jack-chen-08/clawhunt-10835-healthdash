@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>汀岚健康 · 一周体征看板（10835）</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="app" data-range="7" data-metric="rhr">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--c-teal)"/>
+        <path d="M7 21 H14 L17 12 L21 28 L24 19 H33" fill="none" stroke="#fff" stroke-width="2.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <b>汀岚健康</b>
+        <span>一周体征看板 · 合成数据演示</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="stamp" data-testid="data-range-note">数据区间 2026-11-02 – 2026-12-01</span>
+      <div class="range-switch" role="group" aria-label="时间范围切换">
+        <button type="button" class="range-btn" data-testid="range-7" data-range="7" aria-pressed="true">近 7 天</button>
+        <button type="button" class="range-btn" data-testid="range-30" data-range="30" aria-pressed="false">近 30 天</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="数值摘要">
+    <div class="tile" data-testid="sum-avg" data-value="">
+      <span class="tile-k">窗口均值</span>
+      <span class="tile-v"><span id="sum-avg-num">–</span><em id="sum-avg-unit">bpm</em></span>
+      <span class="tile-s" id="sum-avg-sub">–</span>
+    </div>
+    <div class="tile" data-testid="sum-goal" data-value="" data-total="">
+      <span class="tile-k">达标天数</span>
+      <span class="tile-v"><span id="sum-goal-num">–</span><em id="sum-goal-total">–</em></span>
+      <span class="tile-s" id="sum-goal-sub">–</span>
+    </div>
+    <div class="tile" data-testid="sum-trend" data-value="">
+      <span class="tile-k">趋势方向</span>
+      <span class="tile-v"><span id="sum-trend-arrow">–</span><span id="sum-trend-text" class="trend-word">–</span></span>
+      <span class="tile-s" id="sum-trend-sub">–</span>
+    </div>
+    <div class="tile tile-alert" data-testid="sum-anomaly" data-value="">
+      <span class="tile-k">异常日</span>
+      <span class="tile-v"><span id="sum-anom-num">–</span><em>天</em></span>
+      <span class="tile-s" id="sum-anom-sub">–</span>
+    </div>
+  </section>
+
+  <nav class="metrics" id="metric-tabs" role="tablist" aria-label="指标切换">
+    <button type="button" class="metric-tab" role="tab" data-metric="rhr" data-testid="tab-rhr" aria-pressed="true">
+      <b>静息心率</b><span>bpm</span></button>
+    <button type="button" class="metric-tab" role="tab" data-metric="hrv" data-testid="tab-hrv" aria-pressed="false">
+      <b>心率变异性</b><span>ms</span></button>
+    <button type="button" class="metric-tab" role="tab" data-metric="sleep" data-testid="tab-sleep" aria-pressed="false">
+      <b>睡眠时长</b><span>min</span></button>
+    <button type="button" class="metric-tab" role="tab" data-metric="steps" data-testid="tab-steps" aria-pressed="false">
+      <b>步数</b><span>步</span></button>
+    <button type="button" class="metric-tab" role="tab" data-metric="spo2" data-testid="tab-spo2" aria-pressed="false">
+      <b>血氧饱和度</b><span>%</span></button>
+  </nav>
+
+  <main class="body">
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <h1 id="chart-title">静息心率 · 近 7 天</h1>
+          <p id="chart-note">–</p>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="chart" viewBox="0 0 816 560" width="816" height="560" role="img"
+             aria-label="静息心率 · 近 7 天折线图" data-testid="chart" data-chart-type="line"
+             data-range="7" data-metric="rhr">
+          <g id="g-grid"></g>
+          <g id="g-band"></g>
+          <g id="g-y"></g>
+          <g id="g-series"></g>
+          <g id="g-goal"></g>
+          <g id="g-x"></g>
+          <g id="g-hit"></g>
+        </svg>
+        <div id="tooltip" data-testid="tooltip" hidden>
+          <span id="tooltip-date">–</span>
+          <b id="tooltip-value">–</b>
+          <span id="tooltip-extra">–</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card day-card" id="day-card">
+        <div class="side-head">
+          <h2>当日指标</h2>
+          <span class="pill" id="day-badge" data-testid="day-badge">–</span>
+        </div>
+        <p class="day-date" id="day-date">–</p>
+        <ul class="day-rows" id="day-rows"></ul>
+        <div class="stage-strip" id="stage-strip"></div>
+      </section>
+      <section class="card anom-card">
+        <div class="side-head">
+          <h2>异常日清单</h2>
+          <span class="count" id="anom-count">0</span>
+        </div>
+        <p class="rule-note" id="rule-note">规则：静息心率 ≥70 bpm · HRV ≤34 ms · 睡眠 &lt;360 min · 血氧 &lt;95%</p>
+        <ul class="anom-list" id="anomaly-list" data-testid="anomaly-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>合成数据 · 非真实个人 · 汀岚健康（虚构品牌）· 由 02_inputs/tools/gen_inputs.py 固定 seed 生成</span>
+    <span aria-live="polite" id="aria-live" class="sr-only"></span>
+  </footer>
+</div>
+
+<script src="src/data.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

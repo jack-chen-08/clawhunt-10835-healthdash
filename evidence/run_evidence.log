@@ -1,0 +1,44 @@
+===== run_evidence 2026-12-28T21:26:20+08:00 =====
+== [1/4] 重生成输入素材（确定性，seed=2026110835）
+days=30 metrics=5 seed=2026110835 anomaly_days=4 flags=6 samples=6
+anomaly_dates=2026-11-06,2026-11-13,2026-11-21,2026-11-28
+sample range=7 metric=rhr   avg=63.29   goal=6/7 trend=up   anom=1
+sample range=7 metric=sleep avg=431.71  goal=6/7 trend=down anom=1
+sample range=30 metric=rhr   avg=62.73   goal=28/30 trend=flat anom=4
+sample range=30 metric=sleep avg=438.97  goal=28/30 trend=down anom=4
+sample range=30 metric=steps avg=8560.9  goal=17/30 trend=down anom=4
+sample range=30 metric=hrv   avg=48.17   goal=25/30 trend=up   anom=4
+== [2/4] 参考成品验收（36 条断言，真跑 Chromium）
+/home/ubuntuuser/work/b5/won/10835/pkg/04_rubric/check_reference.py:143: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = list(im.resize((240, 180)).getdata())
+PASS Q18 [QNT] 睡眠口径：均值 = mean(deep+light+rem) 而非 mean(在床时长)（两者差 > 10 min） | 期望=438.97 实际={'avg': 438.97, 'inbed_avg': 465.07}
+
+SUMMARY 36/36 passed verdict=PASS failed=-
+WROTE evidence/verify_reference.txt ; evidence/verify_reference.json
+check_reference exit=0
+== [3/4] 负例自测（2 个改坏副本，应判红）
+neg1 → exit=1 13/36 verdict=FAIL failed=V8,F3,F8,F9,F10,Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14,Q15,Q16,Q17,Q18
+neg2 → exit=1 34/36 verdict=FAIL failed=Q8,Q18
+NEGATIVES OK（两个负例都被判红）
+== [4/4] 来源清单自校验（字节 + sha256）
+MANIFEST source-manifest.json  task=10835 files=26 bytes=928548
+missing=0 mismatch=0 extra=1
+  extra: evidence/run_evidence.sh
+scan external_links=0 credentials=0 png=6
+verify_sources exit=1
+===== 关键产物 =====
+-- evidence/verify_reference.txt 头部
+# 10835 参考成品验收原始输出（check_reference.py 真跑 Playwright）
+date -Is: 2026-12-28T21:26:28+08:00
+target: /home/ubuntuuser/work/b5/won/10835/pkg/03_reference
+-- evidence/verify_reference.txt 尾部
+PASS Q17 [QNT] 无障碍：aria-label 随指标+范围更新（睡眠/30/堆叠），aria-live 区域存在，选中带存在 | 期望=aria-label 含 睡眠时长/30/堆叠；aria-live=polite；selected-band≥1 实际={'a': '睡眠时长 · 近 30 天睡眠分期堆叠条', 'role': 'img', 'live': 'polite', 'rows': 6}
+PASS Q18 [QNT] 睡眠口径：均值 = mean(deep+light+rem) 而非 mean(在床时长)（两者差 > 10 min） | 期望=438.97 实际={'avg': 438.97, 'inbed_avg': 465.07}
+-- 截图
+116492 evidence/shots/s01_7天_静息心率.png
+131458 evidence/shots/s02_30天_睡眠堆叠.png
+133223 evidence/shots/s03_30天_步数_悬停异常日.png
+-- 负例结果
+evidence/verify_reference_neg1.txt -> FAIL Q18 [QNT] （未执行：前置步骤失效） | 期望=- 实际=未执行
+evidence/verify_reference_neg2.txt -> FAIL Q18 [QNT] 睡眠口径：均值 = mean(deep+light+rem) 而非 mean(在床时长)（两者差 > 10 min） | 期望=438.97 实际={'avg': 465.07, 'inbed_avg': 465.07}
+===== end 2026-12-28T21:26:41+08:00 =====
